@@ -49,7 +49,7 @@ class CatalogSearchSuggestionsStorefrontProvider extends AbstractStorefrontProvi
 
         $requestParameters = $request->query->all();
 
-        if (is_array($requestParameters[static::QUERY_PARAMETER_PAGE] ?? null)) {
+        if (is_array($requestParameters[static::QUERY_PARAM_PAGE] ?? null)) {
             $requestParameters = array_merge(
                 $requestParameters,
                 $this->buildSearchPaginationRequestParams(static::DEFAULT_ITEMS_PER_PAGE),
