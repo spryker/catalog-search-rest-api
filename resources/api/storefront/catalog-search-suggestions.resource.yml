@@ -12,6 +12,21 @@ resource:
           uriTemplate: /catalog-search-suggestions
           description: 'Get search suggestions for autocomplete'
           openapiContext:
+              parameters:
+                  - name: 'q'
+                    in: query
+                    required: false
+                    description: 'Partial search query to get completion suggestions for.'
+                    schema:
+                        type: string
+                    example: 'cam'
+                  - name: 'currency'
+                    in: query
+                    required: false
+                    description: 'ISO code of the currency to return product prices in. Defaults to the default currency of the current store.'
+                    schema:
+                        type: string
+                    example: 'EUR'
               responses:
                   200:
                       description: 'The suggestions for the requested query.'

@@ -13,6 +13,29 @@ resource:
           uriTemplate: /catalog-search
           description: 'Search the product catalog'
           openapiContext:
+              parameters:
+                  - name: 'q'
+                    in: query
+                    required: false
+                    description: 'Full-text search query. An empty query returns the whole catalog.'
+                    schema:
+                        type: string
+                    example: 'camera'
+                  - name: 'sort'
+                    in: query
+                    required: false
+                    description: 'Sort option. The listed values are the default sort plugins of the demo shop; a project defines its own set via the `SortConfigTransferBuilderPluginInterface` plugins of the Catalog client. The available options and the current one are returned in the `sort` attribute of the response.'
+                    schema:
+                        type: string
+                        enum: [rating, name_asc, name_desc, price_asc, price_desc, popularity]
+                    example: 'price_asc'
+                  - name: 'currency'
+                    in: query
+                    required: false
+                    description: 'ISO code of the currency to return prices in. Defaults to the default currency of the current store.'
+                    schema:
+                        type: string
+                    example: 'EUR'
               responses:
                   200:
                       description: 'The search result for the requested query.'
