@@ -12,6 +12,13 @@ coverage:
     whitelist: { include: ['../../../../src/*'] }
 
 suites:
+    StorefrontApi:
+        path: StorefrontApi
+        actor: CatalogSearchRestApiStorefrontApiTester
+        modules:
+            enabled:
+                - Asserts
+                - \SprykerTest\Shared\Testify\Helper\Environment
     Processor:
         path: Processor
         actor: CatalogSearchRestApiProcessorTester

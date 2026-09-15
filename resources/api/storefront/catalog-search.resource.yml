@@ -158,39 +158,20 @@ resource:
             description: 'List of matching abstract products'
             openapiContext:
                 example:
-                    - images:
-                          - idProductImage: 415
-                            productImageKey: 'product_image_415'
-                            externalUrlSmall: 'https://example.com/images/medium/sony-nex-vg20eh.jpg'
-                            externalUrlLarge: 'https://example.com/images/large/sony-nex-vg20eh.jpg'
-                            createdAt: '2026-04-28 15:33:56.000000'
-                            idProductImageSetToProductImage: 415
-                            uuid: '846b5d31-eacc-5cf5-b73a-e3c58ee22b05'
-                            altTextLarge: ''
-                            fkProductImageSet: 415
-                            altTextSmall: ''
-                            updatedAt: '2026-04-28 15:33:56.000000'
-                            sortOrder: 0
-                            fkProductImage: 415
-                      idProductLabels: []
-                      price: 20254
+                    - abstractSku: '201'
                       abstractName: 'Sony NEX-VG20EH'
-                      idProductAbstract: 201
-                      type: 'product_abstract'
-                      addToCartSku: '201_11217755'
+                      price: 20254
                       prices:
                           - priceTypeName: 'DEFAULT'
                             currency:
                                 code: 'EUR'
-                                symbol: '€'
-                                idCurrency: null
                                 name: 'Euro'
-                                isDefault: true
-                                fractionDigits: 2
-                            DEFAULT: 20254
+                                symbol: '€'
                             grossAmount: 20254
-                      abstractSku: '201'
-                      url: '/en/sony-nex-vg20eh-201'
+                            DEFAULT: 20254
+                      images:
+                          - externalUrlSmall: 'https://example.com/images/medium/sony-nex-vg20eh.jpg'
+                            externalUrlLarge: 'https://example.com/images/large/sony-nex-vg20eh.jpg'
 
         valueFacets:
             type: array
@@ -301,31 +282,15 @@ resource:
             description: 'Category tree filter options'
             openapiContext:
                 example:
-                    - idCategory: 5
-                      nodeId: 5
+                    - nodeId: 5
                       name: 'Computer'
-                      url: '/en/computer'
-                      isActive: true
-                      image: null
-                      templatePath: '@CatalogPage/views/simple-cms-block/simple-cms-block.twig'
-                      order: 100
-                      metaTitle: 'Computer'
-                      metaDescription: 'Computer'
-                      metaKeywords: 'Computer'
                       docCount: 72
-                      parents: []
                       children:
-                          - idCategory: 6
-                            nodeId: 6
+                          - nodeId: 6
                             name: 'Notebooks'
-                            url: '/en/computer/notebooks'
-                            isActive: true
-                            image: null
-                            templatePath: '@CatalogPage/views/catalog-with-cms-slot/catalog-with-cms-slot.twig'
-                            order: 100
-                            metaTitle: 'Notebooks'
-                            metaDescription: 'Notebooks'
-                            metaKeywords: 'Notebooks'
                             docCount: 24
-                            parents: []
+                            children: []
+                          - nodeId: 7
+                            name: "Pc's/Workstations"
+                            docCount: 20
                             children: []
