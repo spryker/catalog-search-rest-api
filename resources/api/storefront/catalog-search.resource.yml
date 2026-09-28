@@ -50,6 +50,7 @@ resource:
         catalogSearchId:
             type: string
             identifier: true
+            syntheticIdentifier: true
             writable: false
             readable: true
             required: false
@@ -98,6 +99,7 @@ resource:
             writable: false
             readable: true
             required: false
+            collectionOnly: true
             description: 'Pagination details including total items, current page, and items per page'
             properties:
                 numFound:
