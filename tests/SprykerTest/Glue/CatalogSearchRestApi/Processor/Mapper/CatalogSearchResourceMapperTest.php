@@ -101,16 +101,19 @@ class CatalogSearchResourceMapperTest extends Unit
 
     public function testMapperWillReturnNotEmptyAttributesData(): void
     {
+        // Arrange
+        $restSearchResponseTransfer = $this->mockRestSearchResponseTransfer();
+
+        // Act
         $this->restSearchAttributesTransfer = $this
             ->catalogSearchResourceMapper
-            ->mapSearchResultToRestAttributesTransfer(
-                $this->mockRestSearchResponseTransfer(),
-            );
+            ->mapSearchResultToRestAttributesTransfer($restSearchResponseTransfer);
 
-        $this->restSearchAttributesTransfer = $this->restSearchAttributesTransfer = $this
+        $this->restSearchAttributesTransfer = $this
             ->catalogSearchResourceMapper
             ->mapPrices($this->restSearchAttributesTransfer, $this->getPriceModeInformation());
 
+        // Assert
         $products = $this->getProductsFromRestCatalogSearchAttributesTransfer();
         $this->assertSame(1, $products->count());
         $this->assertSame('cameras', $this->restSearchAttributesTransfer->getSpellingSuggestion());
@@ -166,12 +169,15 @@ class CatalogSearchResourceMapperTest extends Unit
 
     public function testMapperWillReturnEmptyAttributesData(): void
     {
+        // Arrange
+        $restSearchResponseTransfer = $this->mockEmptyRestSearchResponseTransfer();
+
+        // Act
         $this->restSearchAttributesTransfer = $this
             ->catalogSearchResourceMapper
-            ->mapSearchResultToRestAttributesTransfer(
-                $this->mockEmptyRestSearchResponseTransfer(),
-            );
+            ->mapSearchResultToRestAttributesTransfer($restSearchResponseTransfer);
 
+        // Assert
         $this->assertEmpty($this->getProductsFromRestCatalogSearchAttributesTransfer());
     }
 

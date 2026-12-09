@@ -67,19 +67,25 @@ class CatalogSearchSuggestionsResourceMapperTest extends Unit
 
     public function testRestResponseAttributesIsInstanceOfRestSearchSuggestionsAttributesTransfer(): void
     {
+        // Arrange
         $mapper = $this->getMapper();
+
+        // Act
         $restCatalogSearchSuggestionsAttributes = $mapper->mapSuggestionsToRestAttributesTransfer([]);
 
+        // Assert
         $this->assertInstanceOf(RestCatalogSearchSuggestionsAttributesTransfer::class, $restCatalogSearchSuggestionsAttributes);
     }
 
     public function testEmptySearchSuggestionsResponseWillMapEmptyAttributes(): void
     {
+        // Arrange
         $mapper = $this->getMapper();
-        $restCatalogSearchSuggestionsAttributes = $mapper->mapSuggestionsToRestAttributesTransfer([]);
 
-        $attributes = $restCatalogSearchSuggestionsAttributes;
+        // Act
+        $attributes = $mapper->mapSuggestionsToRestAttributesTransfer([]);
 
+        // Assert
         $this->assertEmpty($attributes->getCompletion());
         $this->assertEmpty($this->getProductsFromRestCatalogSearchAttributesTransfer($attributes));
         $this->assertEmpty($attributes->getCategories());
@@ -90,6 +96,7 @@ class CatalogSearchSuggestionsResourceMapperTest extends Unit
 
     public function testRestSearchSuggestionsResponseAttributesContainsCorrectData(): void
     {
+        // Arrange
         $mapper = $this->getMapper();
         $searchSuggestionsResponseDataMock = $this
             ->createRestSearchSuggestionsResponse()
@@ -98,10 +105,12 @@ class CatalogSearchSuggestionsResourceMapperTest extends Unit
             ->addCmsPagesData()
             ->getData();
 
+        // Act
         $restCatalogSearchSuggestionsAttributes = $mapper->mapSuggestionsToRestAttributesTransfer(
             $searchSuggestionsResponseDataMock,
         );
 
+        // Assert
         foreach ($this->getProductsFromRestCatalogSearchAttributesTransfer($restCatalogSearchSuggestionsAttributes) as $product) {
             $this->assertArrayHasKey('abstractSku', $product);
             $this->assertArrayHasKey('abstractName', $product);

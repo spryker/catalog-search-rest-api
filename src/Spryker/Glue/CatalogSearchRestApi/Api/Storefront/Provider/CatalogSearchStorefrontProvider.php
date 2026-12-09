@@ -20,6 +20,7 @@ use Spryker\Client\GlossaryStorage\GlossaryStorageClientInterface;
 use Spryker\Client\Price\PriceClientInterface;
 use Spryker\Client\ProductCategoryFilter\ProductCategoryFilterClientInterface;
 use Spryker\Client\ProductCategoryFilterStorage\ProductCategoryFilterStorageClientInterface;
+use Spryker\Glue\CatalogSearchRestApi\Api\Storefront\Expander\CatalogSearchRequestParametersExpanderInterface;
 use Spryker\Glue\CatalogSearchRestApi\Api\Storefront\Mapper\CatalogSearchResourceMapperInterface;
 use Spryker\Glue\CatalogSearchRestApi\CatalogSearchRestApiConfig;
 use Spryker\Service\Serializer\SerializerServiceInterface;
@@ -56,6 +57,7 @@ class CatalogSearchStorefrontProvider extends AbstractStorefrontProvider
         protected CatalogSearchResourceMapperInterface $catalogSearchResourceMapper,
         protected ProductCategoryFilterClientInterface $productCategoryFilterClient,
         protected ProductCategoryFilterStorageClientInterface $productCategoryFilterStorageClient,
+        protected CatalogSearchRequestParametersExpanderInterface $catalogSearchRequestParametersExpander,
     ) {
     }
 
@@ -80,6 +82,10 @@ class CatalogSearchStorefrontProvider extends AbstractStorefrontProvider
             );
         }
 
+        $requestParameters = $this->catalogSearchRequestParametersExpander->expandWithCustomer(
+            $requestParameters,
+            $this->hasCustomer() ? $this->getCustomer() : null,
+        );
         $searchResult = $this->catalogClient->catalogSearch($searchString, $requestParameters);
         $searchResult = $this->updateFacetFiltersByCategory($searchResult, $requestParameters);
         $locale = $this->getLocale()->getLocaleNameOrFail();

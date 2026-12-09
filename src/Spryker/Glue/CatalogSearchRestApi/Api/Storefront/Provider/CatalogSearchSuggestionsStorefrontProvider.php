@@ -13,6 +13,7 @@ use Generated\Api\Storefront\CatalogSearchSuggestionsStorefrontResource;
 use Spryker\ApiPlatform\State\Provider\AbstractStorefrontProvider;
 use Spryker\Client\Catalog\CatalogClientInterface;
 use Spryker\Client\Currency\CurrencyClientInterface;
+use Spryker\Glue\CatalogSearchRestApi\Api\Storefront\Expander\CatalogSearchRequestParametersExpanderInterface;
 use Spryker\Glue\CatalogSearchRestApi\Api\Storefront\Mapper\CatalogSearchSuggestionsResourceMapperInterface;
 use Spryker\Service\Serializer\SerializerServiceInterface;
 
@@ -29,6 +30,7 @@ class CatalogSearchSuggestionsStorefrontProvider extends AbstractStorefrontProvi
         protected CurrencyClientInterface $currencyClient,
         protected SerializerServiceInterface $serializer,
         protected CatalogSearchSuggestionsResourceMapperInterface $catalogSearchSuggestionsResourceMapper,
+        protected CatalogSearchRequestParametersExpanderInterface $catalogSearchRequestParametersExpander,
     ) {
     }
 
@@ -56,6 +58,10 @@ class CatalogSearchSuggestionsStorefrontProvider extends AbstractStorefrontProvi
             );
         }
 
+        $requestParameters = $this->catalogSearchRequestParametersExpander->expandWithCustomer(
+            $requestParameters,
+            $this->hasCustomer() ? $this->getCustomer() : null,
+        );
         $suggestions = $this->catalogClient->catalogSuggestSearch($searchString, $requestParameters);
 
         $resource = $this->serializer->denormalize(

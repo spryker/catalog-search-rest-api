@@ -33,6 +33,16 @@ class CatalogSearchRestApiConfig extends AbstractBundleConfig
     public const QUERY_STRING_PARAMETER = 'q';
 
     /**
+     * Specification:
+     * - Request parameter with the `CustomerTransfer` of the access token, for the search and the search suggestions.
+     * - Is not set for a guest.
+     * - A search plugin that depends on the buyer, for example for customer-specific data, reads the customer from it.
+     *
+     * @api
+     */
+    public const string REQUEST_PARAMETER_CUSTOMER = 'customer';
+
+    /**
      * @api
      *
      * @var string

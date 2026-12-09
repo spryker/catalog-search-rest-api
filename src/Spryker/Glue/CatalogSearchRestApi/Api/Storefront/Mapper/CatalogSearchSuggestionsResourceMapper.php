@@ -35,6 +35,10 @@ class CatalogSearchSuggestionsResourceMapper extends AbstractCatalogSearchResour
 
     protected const string SEARCH_RESPONSE_IMAGES_KEY = 'images';
 
+    protected const string SEARCH_RESPONSE_CUSTOMER_ITEM_NUMBER_KEY = 'customer_item_number';
+
+    protected const string SEARCH_RESPONSE_ITEM_NUMBER_KEY = 'item_number';
+
     protected const string SEARCH_RESPONSE_IMAGE_EXTERNAL_URL_SMALL_KEY = 'external_url_small';
 
     protected const string SEARCH_RESPONSE_IMAGE_EXTERNAL_URL_LARGE_KEY = 'external_url_large';
@@ -104,6 +108,12 @@ class CatalogSearchSuggestionsResourceMapper extends AbstractCatalogSearchResour
         ];
 
         $filtered = array_intersect_key($product, array_flip($requiredKeys));
+
+        $itemNumber = $product[static::SEARCH_RESPONSE_CUSTOMER_ITEM_NUMBER_KEY][static::SEARCH_RESPONSE_ITEM_NUMBER_KEY] ?? null;
+
+        if (is_string($itemNumber)) {
+            $filtered[static::SEARCH_RESPONSE_CUSTOMER_ITEM_NUMBER_KEY] = $itemNumber;
+        }
 
         if (isset($filtered[static::SEARCH_RESPONSE_IMAGES_KEY]) && is_array($filtered[static::SEARCH_RESPONSE_IMAGES_KEY])) {
             $filtered[static::SEARCH_RESPONSE_IMAGES_KEY] = $this->filterImageFields($filtered[static::SEARCH_RESPONSE_IMAGES_KEY]);
